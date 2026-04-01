@@ -113,13 +113,14 @@ function module.Step(deltaTime)
 		HRP.CFrame.LookVector.Unit * (isCameraLookingUp and 6 or 2), 
 		rayParams
 	)
-	
+	--[[
+		bottomRay, to prevent wallruns too close to the ground (<=7 studs)
+	]]
 	local bottomRay = workspace:Raycast(
 		HRP.Position, 
 		-HRP.CFrame.UpVector.Unit * 7, 
 		rayParams
 	)
-	
 	--[[
 		sideRay, used to check if wallrun can be done
 		
