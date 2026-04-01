@@ -348,6 +348,7 @@ function module.Step(deltaTime)
 			and not module.WallRunData.DidBounceMove
 		then
 			module.WallRunData.Stamina = config.Movesets.WallRun.MaxStamina
+			warn("HELLO STAMINA?")
 			module.WallRunData.JumpInputResponded = true
 			module.WallRunData.DidBounceMove = true
 		end
@@ -502,6 +503,10 @@ function module.Step(deltaTime)
 					
 				-- prevent wallrun
 				then
+					warn(not module.WallRunData.CollidedRay)
+					warn(not isMoving) 
+					warn(not elapsedEndTimeValidated)
+					warn(not isElevated)
 					module.WallRunData.ElapsedSinceEnd = os.clock()
 					module.WallRunData.JumpInputResponded = true
 					module.WallRunData.WasJumping = false	
@@ -517,6 +522,12 @@ function module.Step(deltaTime)
 			shouldReturn = true
 		end
 	end
+	
+	--[[
+		WALLRUN CODE
+		
+		if raycast validation succeeded, run wallrun code
+	]]
 	
 	if 
 		shouldReturn 
